@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Oblique Strategies — Daily Card</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+        background: #f8f5ef;
+        color: #222222;
+      }
+
+      main {
+        width: min(900px, 92vw);
+        display: grid;
+        justify-items: center;
+        gap: 40px;
+      }
+
+      .card-shell {
+        width: min(820px, 92vw);
+        height: min(420px, 60vh);
+        border-radius: 28px;
+        border: none;
+        background: #0f0f0f;
+        box-shadow: 0 20px 45px rgba(16, 16, 16, 0.25);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        padding: 32px;
+        position: relative;
+        transition: background 0.3s ease, box-shadow 0.3s ease,
+          transform 0.2s ease;
+      }
+
+      .card-shell:focus-visible {
+        outline: 3px solid #b9b2a6;
+        outline-offset: 6px;
+      }
+
+      .card-shell:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 26px 55px rgba(16, 16, 16, 0.3);
+      }
+
+      .card-shell.is-revealed {
+        background: #f3f2f0;
+        box-shadow: 0 20px 45px rgba(20, 20, 20, 0.2);
+      }
+
+      .card-text {
+        font-family: "Times New Roman", Times, serif;
+        font-size: clamp(1.4rem, 1.6vw + 1rem, 2.1rem);
+        line-height: 1.5;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        text-align: center;
+        color: #2a2a2a;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+
+      .card-shell.is-revealed .card-text {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .intro {
+        text-align: center;
+        display: grid;
+        gap: 8px;
+      }
+
+      .intro-line {
+        font-family: "Times New Roman", Times, serif;
+        font-size: clamp(1.2rem, 1.4vw + 0.9rem, 2rem);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: #2a2a2a;
+        margin: 0;
+      }
+
+      .card-shell.is-revealed .card-text {
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0d0d0d;
+          color: #f2f2f2;
+        }
+
+        .card-shell {
+          background: #000000;
+        }
+
+        .card-shell.is-revealed {
+          background: #1a1a1a;
+        }
+
+        .card-text {
+          color: #f2f2f2;
+        }
+
+        .intro-line {
+          color: #e6e6e6;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="intro">
+        <p class="intro-line">Oblique Strategies</p>
+        <p class="intro-line">Your daily inspo by Brian Eno</p>
+      </div>
+      <button class="card-shell" id="card-shell" type="button" aria-live="polite">
+        <span class="card-text" id="card-text"></span>
+      </button>
+    </main>
+
+    <script>
+      const strategies = [
+        "Use an old idea.",
+        "State the problem in words as clearly as possible.",
+        "Only one element of each kind.",
+        "What would your closest friend do?",
+        "What to increase? What to reduce?",
+        "Are there sections? Consider transitions.",
+        "Try faking it!",
+        "Honour thy error as a hidden intention.",
+        "Ask your body.",
+        "Work at a different speed.",
+        "Repetition is a form of change.",
+        "Not building a wall; making a brick.",
+        "Don't avoid what is easy.",
+        "Do the last thing first.",
+        "Do something boring.",
+        "Is it finished?",
+        "The most easily forgotten thing is the most important.",
+        "Don't stress one thing more than another.",
+        "What context would look right?",
+        "Make what's perfect more human.",
+        "Do something sudden.",
+        "Magnify the most difficult details.",
+        "Just carry on.",
+        "Would anyone want it?",
+        "Courage!"
+      ];
+
+      const cardShell = document.getElementById("card-shell");
+      const cardText = document.getElementById("card-text");
+      function drawCard() {
+        if (cardShell.classList.contains("is-revealed")) {
+          cardShell.classList.remove("is-revealed");
+          cardText.textContent = "";
+          return;
+        }
+
+        const choice = strategies[Math.floor(Math.random() * strategies.length)];
+        cardText.textContent = choice;
+        cardShell.classList.add("is-revealed");
+
+      }
+
+      cardShell.addEventListener("click", drawCard);
+    </script>
+  </body>
+</html>
